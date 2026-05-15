@@ -1,392 +1,80 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>工资计时 · 今日已赚</title>
-  <style>
-    :root {
-      --bg: #0f1419;
-      --panel: #1a2332;
-      --border: #2d3a4d;
-      --text: #e8eef5;
-      --muted: #8b9cb3;
-      --accent: #3d9cf5;
-      --accent-dim: #2563a8;
-      --success: #34d399;
-      --radius: 12px;
-      --font: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: var(--font);
-      background: radial-gradient(ellipse 120% 80% at 50% -20%, #1a3a5c 0%, var(--bg) 55%);
-      color: var(--text);
-      padding: 24px 16px 48px;
-    }
-    .wrap {
-      max-width: 440px;
-      margin: 0 auto;
-    }
-    h1 {
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin: 0 0 8px;
-      letter-spacing: 0.02em;
-    }
-    .sub {
-      color: var(--muted);
-      font-size: 0.875rem;
-      margin-bottom: 24px;
-      line-height: 1.5;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-    label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    input[type="number"],
-    input[type="time"] {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0d1218;
-      color: var(--text);
-      font-size: 1rem;
-      margin-bottom: 14px;
-    }
-    input:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(61, 156, 245, 0.2);
-    }
-    .row2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .hint {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: -8px;
-      margin-bottom: 14px;
-      line-height: 1.4;
-    }
-    .earned {
-      text-align: center;
-      padding: 28px 16px;
-    }
-    .earned-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .earned-value {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--success);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-    .earned-unit {
-      font-size: 1rem;
-      color: var(--muted);
-      margin-left: 4px;
-    }
-    .meta {
-      margin-top: 16px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .meta strong { color: var(--text); font-weight: 500; }
-    .status {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      background: #0d1218;
-      border: 1px solid var(--border);
-    }
-    .status.working { border-color: var(--accent-dim); color: var(--accent); }
-    .status.before { color: #94a3b8; }
-    .status.after { color: var(--success); }
-    .month-strip {
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: center;
-      gap: 4px 8px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .month-strip-label { font-weight: 500; color: var(--text); }
-    .month-strip-value {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #7ec8f5;
-      font-variant-numeric: tabular-nums;
-    }
-    .month-strip-unit { font-size: 0.75rem; }
-    .month-strip-hint {
-      width: 100%;
-      text-align: center;
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.45;
-    }
-    footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <h1>工资计时</h1>
-    <p class="sub">填写日薪、上下班时间，系统按当前时间计算你在「今天这段班次」里已经赚了多少（按工时线性均摊，不含午休扣减）。</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>工资计时 · 今日已赚</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <h1>工资计时</h1>
+        <p class="sub">
+          填写日薪、上下班时间，系统按当前时间计算你在「今天这段班次」里已经赚了多少（按工时线性均摊，不含午休扣减）。
+        </p>
+      </header>
 
-    <div class="card">
-      <label for="monthly">月工资（元，选填）</label>
-      <input id="monthly" type="number" min="0" step="0.01" placeholder="例如 15000，可自动推算日薪" />
-      <p class="hint">若填写月工资，会用常见计薪天数 21.75 天推算日薪；你也可以直接在下方填日薪覆盖。</p>
+      <div class="card">
+        <label for="monthly">月工资（元，选填）</label>
+        <input id="monthly" type="number" min="0" step="0.01" placeholder="例如 15000，可自动推算日薪" />
+        <p class="hint">若填写月工资，会用常见计薪天数 21.75 天推算日薪；你也可以直接在下方填日薪覆盖。</p>
 
-      <label for="daily">日薪（元/天）</label>
-      <input id="daily" type="number" min="0" step="0.01" placeholder="例如 500" required />
+        <label for="daily">日薪（元/天）</label>
+        <input id="daily" type="number" min="0" step="0.01" placeholder="例如 500" />
 
-      <div class="row2">
-        <div>
-          <label for="start">上班时间</label>
-          <input id="start" type="time" value="09:00" />
-        </div>
-        <div>
-          <label for="end">下班时间</label>
-          <input id="end" type="time" value="18:00" />
+        <div class="row2">
+          <div>
+            <label for="start">上班时间</label>
+            <input id="start" type="time" value="09:00" />
+          </div>
+          <div>
+            <label for="end">下班时间</label>
+            <input id="end" type="time" value="18:00" />
+          </div>
         </div>
       </div>
+
+      <div class="card earned">
+        <div class="earned-label">截至目前 · 今日已赚</div>
+        <div class="earned-amount">
+          <span id="earned" class="earned-value">0.00</span><span class="earned-unit">元</span>
+        </div>
+        <div id="status" class="status before">未开始上班</div>
+        <div class="meta" id="meta"></div>
+        <div class="month-strip" id="monthStrip" hidden>
+          <span class="month-strip-label">本月已赚</span>
+          <span id="monthEarned" class="month-strip-value">—</span><span class="month-strip-unit">元</span>
+          <span class="month-strip-hint" id="monthEarnedHint"></span>
+        </div>
+      </div>
+
+      <details class="card more-panel">
+        <summary class="more-summary">数据备份与云端同步</summary>
+        <div class="more-body">
+          <p class="more-hint">导出 JSON 可换机迁移；配置 Supabase 后可跨设备同步（可选）。</p>
+          <div class="toolbar">
+            <button type="button" id="btnExport" class="btn">导出 JSON</button>
+            <label class="btn file-btn">
+              导入 JSON
+              <input type="file" id="fileImport" accept="application/json,.json" />
+            </label>
+          </div>
+          <div class="sync-panel" id="syncCard" hidden>
+            <p class="sync-title">云端同步（Supabase）</p>
+            <div id="syncStatus" class="sync-status"></div>
+            <div class="sync-actions">
+              <button type="button" id="btnOtp" class="btn btn-sm">邮箱验证码登录</button>
+              <button type="button" id="btnSignOut" class="btn btn-sm" hidden>退出登录</button>
+              <button type="button" id="btnPull" class="btn btn-sm">从云端拉取</button>
+            </div>
+            <div class="msg" id="syncMsg"></div>
+          </div>
+        </div>
+      </details>
+
+      <footer>数据保存在本机浏览器，可随时在下方折叠区导出备份。</footer>
     </div>
 
-    <div class="card earned">
-      <div class="earned-label">截至目前 · 今日已赚</div>
-      <div>
-        <span id="earned" class="earned-value">0.00</span><span class="earned-unit">元</span>
-      </div>
-      <div id="status" class="status before">未开始上班</div>
-      <div class="meta" id="meta"></div>
-      <div class="month-strip" id="monthStrip" hidden>
-        <span class="month-strip-label">本月已赚</span>
-        <span id="monthEarned" class="month-strip-value">—</span><span class="month-strip-unit">元</span>
-        <span class="month-strip-hint" id="monthEarnedHint"></span>
-      </div>
-    </div>
-
-    <footer>数据保存在本机浏览器。可直接用浏览器打开本 HTML 文件。</footer>
-  </div>
-
-  <script>
-    const MONTHLY_DAYS = 21.75;
-    const STORAGE_KEY = "salary-earning-agent-v1";
-
-    const el = (id) => document.getElementById(id);
-    const monthly = el("monthly");
-    const daily = el("daily");
-    const startInput = el("start");
-    const endInput = el("end");
-    const earnedEl = el("earned");
-    const statusEl = el("status");
-    const metaEl = el("meta");
-    const monthStrip = el("monthStrip");
-    const monthEarnedEl = el("monthEarned");
-    const monthEarnedHintEl = el("monthEarnedHint");
-
-    function load() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const d = JSON.parse(raw);
-        if (d.monthly != null) monthly.value = d.monthly;
-        if (d.daily != null) daily.value = d.daily;
-        if (d.start) startInput.value = d.start;
-        if (d.end) endInput.value = d.end;
-      } catch (_) {}
-    }
-
-    function save() {
-      const data = {
-        monthly: monthly.value,
-        daily: daily.value,
-        start: startInput.value,
-        end: endInput.value,
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    }
-
-    function parseTimeToTodayMinutes(timeStr) {
-      const [h, m] = timeStr.split(":").map(Number);
-      return h * 60 + m;
-    }
-
-    function getEffectiveDaily() {
-      const d = parseFloat(daily.value);
-      if (!Number.isNaN(d) && d > 0) return d;
-      const m = parseFloat(monthly.value);
-      if (!Number.isNaN(m) && m > 0) return m / MONTHLY_DAYS;
-      return NaN;
-    }
-
-    function formatMoney(n) {
-      return n.toFixed(2);
-    }
-
-    function pad(n) {
-      return String(n).padStart(2, "0");
-    }
-
-    function isWeekdayLocal(d) {
-      const w = d.getDay();
-      return w !== 0 && w !== 6;
-    }
-
-    /** 本月 1 号至「昨天」的工作日天数（不含今天） */
-    function countWeekdaysBeforeTodayInMonth(now) {
-      const y = now.getFullYear();
-      const mo = now.getMonth();
-      const todayDate = now.getDate();
-      let n = 0;
-      for (let day = 1; day < todayDate; day++) {
-        if (isWeekdayLocal(new Date(y, mo, day))) n++;
-      }
-      return n;
-    }
-
-    function setMonthEarnedVisible(show) {
-      monthStrip.hidden = !show;
-    }
-
-    function tick() {
-      save();
-      const dailyYuan = getEffectiveDaily();
-      const startStr = startInput.value;
-      const endStr = endInput.value;
-      if (!startStr || !endStr) {
-        earnedEl.textContent = "—";
-        statusEl.textContent = "请设置上下班时间";
-        statusEl.className = "status before";
-        metaEl.innerHTML = "";
-        monthEarnedEl.textContent = "—";
-        monthEarnedHintEl.textContent = "";
-        setMonthEarnedVisible(false);
-        return;
-      }
-
-      let startM = parseTimeToTodayMinutes(startStr);
-      let endM = parseTimeToTodayMinutes(endStr);
-      if (endM <= startM) {
-        earnedEl.textContent = "—";
-        statusEl.textContent = "下班须晚于上班（同日）";
-        statusEl.className = "status before";
-        metaEl.innerHTML = "若跨夜班次，可拆成两段或改成本地扩展版。";
-        monthEarnedEl.textContent = "—";
-        monthEarnedHintEl.textContent = "";
-        setMonthEarnedVisible(false);
-        return;
-      }
-
-      if (Number.isNaN(dailyYuan) || dailyYuan <= 0) {
-        earnedEl.textContent = "0.00";
-        statusEl.textContent = "请填写日薪或月工资";
-        statusEl.className = "status before";
-        metaEl.innerHTML = "";
-        monthEarnedEl.textContent = "—";
-        monthEarnedHintEl.textContent = "";
-        setMonthEarnedVisible(false);
-        return;
-      }
-
-      const now = new Date();
-      const nowM = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
-      const workLen = endM - startM;
-      const perMinute = dailyYuan / workLen;
-
-      let earned = 0;
-      let statusText = "";
-      let statusClass = "status ";
-
-      if (nowM < startM) {
-        earned = 0;
-        statusText = "未开始上班";
-        statusClass += "before";
-      } else if (nowM >= endM) {
-        earned = dailyYuan;
-        statusText = "今日班次已结束（计满日薪）";
-        statusClass += "after";
-      } else {
-        earned = (nowM - startM) * perMinute;
-        statusText = "上班中 · 按工时累计";
-        statusClass += "working";
-      }
-
-      earnedEl.textContent = formatMoney(earned);
-      statusEl.textContent = statusText;
-      statusEl.className = statusClass;
-
-      const timeStr =
-        pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
-      const derived =
-        !Number.isNaN(parseFloat(daily.value)) && parseFloat(daily.value) > 0
-          ? "使用填写的日薪"
-          : "日薪由 月工资÷" + MONTHLY_DAYS + " 推算";
-      metaEl.innerHTML =
-        "当前时间 <strong>" +
-        timeStr +
-        "</strong><br>班次 " +
-        startStr +
-        "–" +
-        endStr +
-        "（" +
-        Math.round(workLen) +
-        " 分钟）<br>" +
-        derived +
-        " · 约 <strong>" +
-        formatMoney(perMinute * 60) +
-        "</strong> 元/小时";
-
-      const priorWeekdays = countWeekdaysBeforeTodayInMonth(now);
-      const monthTotal = priorWeekdays * dailyYuan + earned;
-      monthEarnedEl.textContent = formatMoney(monthTotal);
-      monthEarnedHintEl.textContent =
-        "本月 1 日至昨日，已计 " +
-        priorWeekdays +
-        " 个工作日 × 日薪，再加「今日已赚」；未扣法定节假日，仅供参考。";
-      setMonthEarnedVisible(true);
-    }
-
-    [monthly, daily, startInput, endInput].forEach((input) => {
-      input.addEventListener("input", tick);
-      input.addEventListener("change", tick);
-    });
-
-    load();
-    tick();
-    setInterval(tick, 1000);
-  </script>
-</body>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
